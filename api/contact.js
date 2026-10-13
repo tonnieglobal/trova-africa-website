@@ -20,7 +20,7 @@ export default async function handler(req, res) {
 
   const sender = {
     email: "hello@trovaafrica.com",
-    name: "Trova Africa",
+    name: "Trova Africa Limited",
   };
 
   const recipients = [
