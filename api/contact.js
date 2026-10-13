@@ -30,6 +30,7 @@ export default async function handler(req, res) {
   ];
 
   try {
+    // Send email to team
     await client.send({
       from: sender,
       to: recipients,
@@ -55,6 +56,46 @@ export default async function handler(req, res) {
         ${message}
       `,
       category: "Contact Form",
+    });
+
+    // Send auto-reply to the person who submitted the form
+    await client.send({
+      from: sender,
+      to: [{ email: email }],
+      subject: "Thank you for contacting Trova Africa Limited",
+      html: `
+        <h2>Thank You for Contacting Us</h2>
+        <p>Dear ${name},</p>
+        <p>We have received your email and a team member will reach out to you soon.</p>
+        <p><strong>Your submitted information:</strong></p>
+        <p><strong>Company:</strong> ${company || 'Not provided'}</p>
+        <p><strong>Service Interested In:</strong> ${service || 'Not specified'}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message}</p>
+        <br>
+        <p>Best regards,<br><strong>Trova Africa Limited</strong></p>
+        <p>Email: hello@trovaafrica.com<br>Phone: +2348037927014, +2348159053320, +2348151500090<br>Location: E10 Adeniran Ogunsanya St, Surulere Lagos Nigeria.</p>
+      `,
+      text: `
+        Thank You for Contacting Us
+        
+        Dear ${name},
+        
+        We have received your email and a team member will reach out to you soon.
+        
+        Your submitted information:
+        Company: ${company || 'Not provided'}
+        Service Interested In: ${service || 'Not specified'}
+        Message: ${message}
+        
+        Best regards,
+        Trova Africa Limited
+        
+        Email: hello@trovaafrica.com
+        Phone: +2348037927014, +2348159053320, +2348151500090
+        Location: E10 Adeniran Ogunsanya St, Surulere Lagos Nigeria.
+      `,
+      category: "Auto-Reply",
     });
 
     res.status(200).json({ message: 'Email sent successfully' });
