@@ -1,5 +1,9 @@
 {
+  "name": "trova-africa-website",
+  "version": "1.0.0",
+  "description": "Trova Africa Advertising and marketing Agency website",
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@vercel/analytics": "^2.0.1",
+    "mailtrap": "^5.0.0"
   }
 }
