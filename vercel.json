@@ -67,10 +67,6 @@
     {
       "source": "/linkedin",
       "destination": "/linkedin.html"
-    },
-    {
-      "source": "/ai-tools",
-      "destination": "/ai-tools.html"
     }
   ]
 }
