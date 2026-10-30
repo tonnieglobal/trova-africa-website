@@ -77,8 +77,8 @@ h2{font-family:"Space Grotesk";font-size:clamp(38px,5vw,64px);line-height:.98;le
 .brands-container{overflow:hidden;position:relative;padding:20px 0}
 .brands-scroll{display:flex;gap:60px;animation:scroll 30s linear infinite}
 .brands-scroll:hover{animation-play-state:paused}
-.brand-logo{flex-shrink:0;width:150px;height:80px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;cursor:pointer;transition:all 0.3s ease}
-.brand-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.brand-logo{flex-shrink:0;width:200px;height:100px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;cursor:pointer;transition:all 0.3s ease;position:relative}
+.brand-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .brand-logo.clicked{opacity:0.3;transform:scale(0.95)}
 .brand-name{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity 0.3s ease;pointer-events:none}
 .brand-logo:hover .brand-name{opacity:1}
