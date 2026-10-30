@@ -70,6 +70,20 @@ h2{font-family:"Space Grotesk";font-size:clamp(38px,5vw,64px);line-height:.98;le
 .person{display:flex;align-items:center;gap:12px}
 .avatar{width:42px;height:42px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:700}
 .person small{color:var(--muted)}
+.brands-section{padding:60px 0;background:#fff;border-top:1px solid var(--line)}
+.brands-section .section-head{text-align:center;margin-bottom:40px}
+.brands-section .kicker{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+.brands-section h2{font-family:"Space Grotesk";font-size:32px;letter-spacing:-1.5px}
+.brands-container{overflow:hidden;position:relative;padding:20px 0}
+.brands-scroll{display:flex;gap:60px;animation:scroll 30s linear infinite}
+.brands-scroll:hover{animation-play-state:paused}
+.brand-logo{flex-shrink:0;width:150px;height:80px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;cursor:pointer;transition:all 0.3s ease}
+.brand-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.brand-logo.clicked{opacity:0.3;transform:scale(0.95)}
+.brand-name{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity 0.3s ease;pointer-events:none}
+.brand-logo:hover .brand-name{opacity:1}
+.brand-logo.clicked .brand-name{opacity:1}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .cta{background:var(--lime);border-radius:34px;padding:70px;display:flex;justify-content:space-between;align-items:end;gap:30px}
 .cta h2{max-width:650px}
 footer{padding:55px 0 35px;background:var(--dark);color:#fff}
@@ -202,6 +216,50 @@ footer{padding:55px 0 35px;background:var(--dark);color:#fff}
   </div>
 </section>
 
+<section class="brands-section">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="kicker">Brands we worked with</div><h2>Trusted by industry leaders</h2></div>
+    </div>
+    <div class="brands-container">
+      <div class="brands-scroll">
+        <div class="brand-logo" onclick="selectBrand(this, 'eyeconic MEDIA')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">eyeconic</span>
+          <span class="brand-name">eyeconic MEDIA</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'broll')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">broll</span>
+          <span class="brand-name">broll</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'The Place')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">The Place</span>
+          <span class="brand-name">The Place</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'emPawa')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">em<span style="color:#eeba2b">Pawa</span></span>
+          <span class="brand-name">emPawa</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'eyeconic MEDIA')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">eyeconic</span>
+          <span class="brand-name">eyeconic MEDIA</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'broll')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">broll</span>
+          <span class="brand-name">broll</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'The Place')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">The Place</span>
+          <span class="brand-name">The Place</span>
+        </div>
+        <div class="brand-logo" onclick="selectBrand(this, 'emPawa')">
+          <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#333">em<span style="color:#eeba2b">Pawa</span></span>
+          <span class="brand-name">emPawa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="container section" id="contact">
   <div class="cta">
     <div><div class="kicker">Join us?</div><h2>Let's make something people can't scroll past.</h2></div>
@@ -305,6 +363,14 @@ function changeLanguage(){
   if(translations[lang]){
     document.title=translations[lang].title;
   }
+}
+
+function selectBrand(element, brandName){
+  const allLogos = document.querySelectorAll('.brand-logo');
+  allLogos.forEach(logo => {
+    logo.classList.remove('clicked');
+  });
+  element.classList.add('clicked');
 }
 
 function toggleMenu(){
