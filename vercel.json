@@ -67,6 +67,10 @@
     {
       "source": "/linkedin",
       "destination": "/linkedin.html"
+    },
+    {
+      "source": "/blog-mirrormingo-ai-edtech",
+      "destination": "/blog-mirrormingo-ai-edtech.html"
     }
   ]
 }
