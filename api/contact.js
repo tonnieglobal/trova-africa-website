@@ -74,7 +74,7 @@ export default async function handler(req, res) {
         <p>${message}</p>
         <br>
         <p>Best regards,<br><strong>Trova Africa Limited</strong></p>
-        <p>Email: hello@trovaafrica.com<br>Phone: +2348037927014, +2348159053320, +2348151500090<br>Location: E10 Adeniran Ogunsanya St, Surulere Lagos Nigeria.</p>
+        <p>Email: hello@trovaafrica.com<br>Phone: +2348037927014, +2348159053320<br>Tel: (020)-14131875<br>Location: E10 Adeniran Ogunsanya St, Surulere Lagos Nigeria.</p>
       `,
       text: `
         Thank You for Contacting Us
@@ -92,7 +92,8 @@ export default async function handler(req, res) {
         Trova Africa Limited
         
         Email: hello@trovaafrica.com
-        Phone: +2348037927014, +2348159053320, +2348151500090
+        Phone: +2348037927014, +2348159053320
+        Tel: (020)-14131875
         Location: E10 Adeniran Ogunsanya St, Surulere Lagos Nigeria.
       `,
       category: "Auto-Reply",
