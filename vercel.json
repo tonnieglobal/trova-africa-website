@@ -75,6 +75,10 @@
     {
       "source": "/blog-afreecart-marketplace",
       "destination": "/blog-afreecart-marketplace.html"
+    },
+    {
+      "source": "/blog-mirrormingo-2000-users",
+      "destination": "/blog-mirrormingo-2000-users.html"
     }
   ]
 }
