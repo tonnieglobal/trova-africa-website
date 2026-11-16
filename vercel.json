@@ -71,6 +71,10 @@
     {
       "source": "/blog-mirrormingo-ai-edtech",
       "destination": "/blog-mirrormingo-ai-edtech.html"
+    },
+    {
+      "source": "/blog-afreecart-marketplace",
+      "destination": "/blog-afreecart-marketplace.html"
     }
   ]
 }
