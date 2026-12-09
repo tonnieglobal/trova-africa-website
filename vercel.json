@@ -17,10 +17,6 @@
       "destination": "/work.html"
     },
     {
-      "source": "/team",
-      "destination": "/team.html"
-    },
-    {
       "source": "/contact",
       "destination": "/contact.html"
     },
